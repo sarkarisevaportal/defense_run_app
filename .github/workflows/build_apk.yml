@@ -20,34 +20,34 @@ jobs:
       - name: Set up Flutter Environment
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.x'
+          flutter-version: '3.24.5'
           channel: 'stable'
 
-      - name: Recreate Android Project Scaffolding
+      - name: Fresh Android Initialization
         run: |
-          flutter create --org com.example . --platforms=android
-
-      - name: Configure Android Gradle SDK & Properties
-        run: |
-          # SDK 36 aur required versions set karna
-          sed -i 's/compileSdkVersion .*/compileSdkVersion 36/' android/app/build.gradle || true
-          sed -i 's/targetSdkVersion .*/targetSdkVersion 34/' android/app/build.gradle || true
+          # Fresh android structure generate karna
+          flutter create --org com.example . --platforms=android --overwrite
           
-          # gradle.properties mein flags enable karna
+          # android/app/build.gradle ko explicit Android 34 par force karna
+          sed -i 's/compileSdk = .*/compileSdk = 34/' android/app/build.gradle || true
+          sed -i 's/compileSdkVersion .*/compileSdkVersion 34/' android/app/build.gradle || true
+          sed -i 's/targetSdkVersion .*/targetSdkVersion 34/' android/app/build.gradle || true
+          sed -i 's/minSdkVersion .*/minSdkVersion 21/' android/app/build.gradle || true
+
+          # Android Gradle settings
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
-          echo "flutter.compileSdkVersion=36" >> android/local.properties
+          echo "flutter.compileSdkVersion=34" >> android/local.properties
           echo "flutter.minSdkVersion=21" >> android/local.properties
           echo "flutter.targetSdkVersion=34" >> android/local.properties
 
-      - name: Install Project Dependencies
+      - name: Install Dependencies
         run: flutter pub get
 
-      - name: Compile Release APK
-        run: |
-          flutter build apk --release
+      - name: Build Release APK
+        run: flutter build apk --release
 
-      - name: Upload APK to Artifacts
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: defense-run-coach-app
