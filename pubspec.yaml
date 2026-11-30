@@ -1,0 +1,18 @@
+name: defense_run_app
+description: Defense running coach app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  geolocator: ^13.0.2
+  flutter_background_service: ^5.1.0
+  flutter_tts: ^4.2.2
+  permission_handler: ^11.4.0
+
+flutter:
+  uses-material-design: true
