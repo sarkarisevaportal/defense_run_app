@@ -1,7 +1,7 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch: # Isse GitHub par ek "Run workflow" ka manual button mil jata hai
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,6 +22,10 @@ jobs:
         with:
           flutter-version: '3.24.x'
           channel: 'stable'
+
+      - name: Recreate Android Project Scaffolding
+        run: |
+          flutter create --org com.example . --platforms=android
 
       - name: Install Project Dependencies
         run: flutter pub get
